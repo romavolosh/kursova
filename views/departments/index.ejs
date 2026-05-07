@@ -1,0 +1,68 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Підрозділи</h2>
+        <a href="/departments/new" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Новий підрозділ
+        </a>
+    </div>
+
+    <% if (departments.length > 0) { %>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <% departments.forEach(department => { %>
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <a href="/departments/<%= department._id %>" class="text-decoration-none">
+                                    <%= department.name %>
+                                </a>
+                            </h5>
+                            <p class="card-text text-muted">
+                                <%= department.description ? 
+                                    (department.description.length > 100 ? 
+                                        department.description.substring(0, 100) + '...' : 
+                                        department.description) : 
+                                    'Опис відсутній' %>
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-people"></i>
+                                    <%= department.employeeCount || 0 %> співробітників
+                                </small>
+                                <div class="btn-group">
+                                    <a href="/departments/<%= department._id %>/edit" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form action="/departments/<%= department._id %>?_method=DELETE" method="POST" class="d-inline"
+                                          onsubmit="return confirm('Ви впевнені, що хочете видалити цей підрозділ?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">
+                                Керівник: 
+                                <% if (department.manager) { %>
+                                    <a href="/employees/<%= department.manager._id %>" class="text-decoration-none">
+                                        <%= department.manager.lastName %> <%= department.manager.firstName %>
+                                    </a>
+                                <% } else { %>
+                                    <span>Не призначено</span>
+                                <% } %>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            Поки що не створено жодного підрозділу. 
+            <a href="/departments/new" class="alert-link">Створити перший підрозділ</a>
+        </div>
+    <% } %>
+</div>

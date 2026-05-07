@@ -1,0 +1,63 @@
+<div class="container mt-4">
+    <h2>Пошук проектів</h2>
+    
+    <form action="/employees/search/projects" method="GET" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="keyword" class="form-control" placeholder="Введіть назву або опис проекту" value="<%= keyword || '' %>">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i> Пошук
+            </button>
+        </div>
+    </form>
+
+    <% if (keyword) { %>
+        <% if (projects.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Назва проекту</th>
+                            <th>Опис</th>
+                            <th>Співробітник</th>
+                            <th>Статус</th>
+                            <th>Дати</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% projects.forEach(project => { %>
+                            <tr>
+                                <td><%= project.projectName %></td>
+                                <td><%= project.projectDescription || 'Без опису' %></td>
+                                <td><%= project.employeeName %></td>
+                                <td>
+                                    <span class="badge <%= 
+                                        project.projectStatus === 'active' ? 'bg-success' : 
+                                        project.projectStatus === 'completed' ? 'bg-primary' :
+                                        project.projectStatus === 'on-hold' ? 'bg-warning' :
+                                        'bg-secondary'
+                                    %>">
+                                        <%= project.projectStatus === 'active' ? 'Активний' :
+                                            project.projectStatus === 'completed' ? 'Завершений' :
+                                            project.projectStatus === 'on-hold' ? 'Призупинений' :
+                                            'Скасований'
+                                        %>
+                                    </span>
+                                </td>
+                                <td>
+                                    <%= new Date(project.projectStartDate).toLocaleDateString('uk-UA') %>
+                                    <% if (project.projectEndDate) { %>
+                                        - <%= new Date(project.projectEndDate).toLocaleDateString('uk-UA') %>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> За вашим запитом нічого не знайдено
+            </div>
+        <% } %>
+    <% } %>
+</div>

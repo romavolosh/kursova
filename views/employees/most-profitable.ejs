@@ -1,0 +1,24 @@
+<div class="container mt-4">
+    <h2>Найбільш прибутковий працівник на посаді <%= position %></h2>
+    
+    <% if (employee) { %>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><%= employee.fullName %></h5>
+                <p class="card-text">
+                    <strong>Трудовий стаж:</strong> <%= employee.workExperience %> років<br>
+                    <strong>Загальна вартість проектів:</strong> <%= employee.totalProjectValue.toFixed(2) %> грн<br>
+                    <strong>Коефіцієнт прибутковості:</strong> <%= employee.profitabilityRatio.toFixed(2) %>
+                </p>
+            </div>
+        </div>
+    <% } else { %>
+        <div class="alert alert-info">
+            На даній посаді не знайдено працівників з проектами
+        </div>
+    <% } %>
+    
+    <div class="mt-3">
+        <a href="/employees" class="btn btn-secondary">Назад до списку співробітників</a>
+    </div>
+</div>

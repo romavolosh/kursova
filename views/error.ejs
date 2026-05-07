@@ -1,0 +1,18 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card mt-5">
+                <div class="card-body text-center">
+                    <h2 class="text-danger mb-4">Помилка</h2>
+                    <p class="lead"><%= message %></p>
+                    <% if (error && Object.keys(error).length > 0) { %>
+                        <div class="alert alert-danger">
+                            <pre class="mb-0"><%= JSON.stringify(error, null, 2) %></pre>
+                        </div>
+                    <% } %>
+                    <a href="/" class="btn btn-primary">На головну</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

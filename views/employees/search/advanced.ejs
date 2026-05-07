@@ -1,0 +1,158 @@
+<div class="container mt-4">
+    <h2>Розширений пошук співробітників</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="/employees/search/advanced" method="GET">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="lastName" class="form-label">Прізвище</label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" value="<%= criteria.lastName || '' %>">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="firstName" class="form-label">Ім'я</label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" value="<%= criteria.firstName || '' %>">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="position" class="form-label">Посада</label>
+                        <input type="text" class="form-control" id="position" name="position" value="<%= criteria.position || '' %>">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="department" class="form-label">Підрозділ</label>
+                        <select class="form-select" id="department" name="department">
+                            <option value="">Всі підрозділи</option>
+                            <% departments.forEach(department => { %>
+                                <option value="<%= department._id %>" 
+                                    <%= criteria.department === department._id.toString() ? 'selected' : '' %>>
+                                    <%= department.name %>
+                                </option>
+                            <% }); %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Зарплата</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">від</span>
+                                    <input type="number" class="form-control" name="salaryMin" 
+                                           value="<%= criteria.salaryMin || '' %>" min="0" step="500">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">до</span>
+                                    <input type="number" class="form-control" name="salaryMax" 
+                                           value="<%= criteria.salaryMax || '' %>" min="0" step="500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Досвід роботи (років)</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">від</span>
+                                    <input type="number" class="form-control" name="experienceMin" 
+                                           value="<%= criteria.experienceMin || '' %>" min="0">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">до</span>
+                                    <input type="number" class="form-control" name="experienceMax" 
+                                           value="<%= criteria.experienceMax || '' %>" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Дата прийому на роботу</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">від</span>
+                                    <input type="date" class="form-control" name="dateOfHireStart" 
+                                           value="<%= criteria.dateOfHireStart || '' %>">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="input-group">
+                                    <span class="input-group-text">до</span>
+                                    <input type="date" class="form-control" name="dateOfHireEnd" 
+                                           value="<%= criteria.dateOfHireEnd || '' %>">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> Пошук
+                    </button>
+                    <a href="/employees/search/advanced" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Очистити
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <% if (Object.keys(criteria).length > 0) { %>
+        <% if (employees.length > 0) { %>
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Результати пошуку</h5>
+                    <span class="badge bg-primary"><%= employees.length %></span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ПІБ</th>
+                                <th>Посада</th>
+                                <th>Підрозділ</th>
+                                <th>Зарплата</th>
+                                <th>Стаж</th>
+                                <th>Дата прийому</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% employees.forEach(employee => { %>
+                                <tr>
+                                    <td><%= employee.lastName %> <%= employee.firstName %></td>
+                                    <td><%= employee.position %></td>
+                                    <td><%= employee.department.name %></td>
+                                    <td><%= employee.salary.toLocaleString('uk-UA') %> ₴</td>
+                                    <td><%= employee.workExperience %> років</td>
+                                    <td><%= employee.dateOfHire.toLocaleDateString('uk-UA') %></td>
+                                    <td>
+                                        <a href="/employees/<%= employee._id %>" class="btn btn-primary btn-sm">
+                                            <i class="bi bi-eye"></i> Деталі
+                                        </a>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>За вказаними критеріями нічого не знайдено
+            </div>
+        <% } %>
+    <% } %>
+</div>

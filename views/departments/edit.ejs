@@ -1,0 +1,88 @@
+<div class="container mt-4">
+    <h2>Редагування підрозділу</h2>
+    
+    <form action="/departments/<%= department._id %>?_method=PUT" method="POST" class="needs-validation" novalidate>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="name" class="form-label">Назва підрозділу</label>
+                <input type="text" class="form-control" id="name" name="name" value="<%= department.name %>" required>
+                <div class="invalid-feedback">
+                    Введіть назву підрозділу
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label for="manager" class="form-label">Керівник</label>
+                <select class="form-select" id="manager" name="manager">
+                    <option value="">Виберіть керівника...</option>
+                    <% employees.forEach(employee => { %>
+                        <option value="<%= employee._id %>" <%= department.manager && department.manager.equals(employee._id) ? 'selected' : '' %>>
+                            <%= employee.lastName %> <%= employee.firstName %> - <%= employee.position %>
+                        </option>
+                    <% }); %>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mb-3">
+                <label for="description" class="form-label">Опис</label>
+                <textarea class="form-control" id="description" name="description" rows="3"><%= department.description || '' %></textarea>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="building" class="form-label">Будівля</label>
+                <input type="text" class="form-control" id="building" name="location[building]" 
+                       value="<%= department.location?.building || '' %>">
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label for="floor" class="form-label">Поверх</label>
+                <input type="text" class="form-control" id="floor" name="location[floor]" 
+                       value="<%= department.location?.floor || '' %>">
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label for="room" class="form-label">Кімната</label>
+                <input type="text" class="form-control" id="room" name="location[room]" 
+                       value="<%= department.location?.room || '' %>">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="budget" class="form-label">Бюджет</label>
+                <div class="input-group">
+                    <span class="input-group-text">₴</span>
+                    <input type="number" class="form-control" id="budget" name="budget" 
+                           min="0" step="0.01" value="<%= department.budget || 0 %>">
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col">
+                <a href="/departments/<%= department._id %>" class="btn btn-secondary me-2">Скасувати</a>
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+(function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })
+})()
+</script>

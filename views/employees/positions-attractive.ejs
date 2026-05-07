@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h2>Топ 5 найбільш привабливих посад</h2>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Посада</th>
+                    <th>Середня зарплата</th>
+                    <th>Середні робочі години</th>
+                    <th>Коефіцієнт привабливості</th>
+                    <th>Кількість працівників</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% positions.forEach(position => { %>
+                    <tr>
+                        <td><%= position.position %></td>
+                        <td><%= position.avgSalary.toFixed(2) %> грн</td>
+                        <td><%= position.avgHours.toFixed(2) %> год</td>
+                        <td><%= position.attractivenessRatio.toFixed(2) %></td>
+                        <td><%= position.count %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+    <a href="/employees" class="btn btn-secondary">Назад до списку співробітників</a>
+</div>

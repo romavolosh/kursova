@@ -1,0 +1,218 @@
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2><%= employee.lastName %> <%= employee.firstName %></h2>
+                <p class="text-muted mb-0"><%= employee.position %>, <%= employee.department %></p>
+            </div>
+            <div>
+                <a href="/employees/<%= employee._id %>/edit" class="btn btn-warning">
+                    <i class="bi bi-pencil"></i> Редагувати
+                </a>
+                <form action="/employees/<%= employee._id %>?_method=DELETE" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Ви впевнені, що хочете видалити цього співробітника?')">
+                        <i class="bi bi-trash"></i> Видалити
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h4 class="mb-0">Особиста інформація</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <tr>
+                                <th width="40%">Прізвище:</th>
+                                <td><%= employee.lastName %></td>
+                            </tr>
+                            <tr>
+                                <th>Ім'я:</th>
+                                <td><%= employee.firstName %></td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td><a href="mailto:<%= employee.email %>"><%= employee.email %></a></td>
+                            </tr>
+                            <tr>
+                                <th>Телефон:</th>
+                                <td><a href="tel:<%= employee.phoneNumber %>"><%= employee.phoneNumber %></a></td>
+                            </tr>
+                            <tr>
+                                <th>Дата народження:</th>
+                                <td><%= employee.dateOfBirth.toLocaleDateString('uk-UA') %></td>
+                            </tr>
+                            <tr>
+                                <th>Адреса:</th>
+                                <td>
+                                    <% if (employee.address && (employee.address.street || employee.address.city)) { %>
+                                        <%= employee.address.street %><br>
+                                        <%= employee.address.city %><% if (employee.address.state) { %>, <%= employee.address.state %><% } %>
+                                        <% if (employee.address.zipCode) { %> <%= employee.address.zipCode %><% } %>
+                                    <% } else { %>
+                                        <span class="text-muted">Не вказано</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h4 class="mb-0">Робоча інформація</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <tr>
+                                <th width="40%">Посада:</th>
+                                <td><%= employee.position %></td>
+                            </tr>
+                            <tr>
+                                <th>Підрозділ:</th>
+                                <td><%= employee.department %></td>
+                            </tr>
+                            <tr>
+                                <th>Номер рахунку ЗП:</th>
+                                <td><%= employee.salaryAccount %></td>
+                            </tr>
+                            <tr>
+                                <th>Зарплата:</th>
+                                <td><%= employee.salary.toLocaleString('uk-UA') %> ₴</td>
+                            </tr>
+                            <tr>
+                                <th>Трудовий стаж:</th>
+                                <td><%= employee.workExperience %> років</td>
+                            </tr>
+                            <tr>
+                                <th>Дата прийому:</th>
+                                <td><%= employee.dateOfHire.toLocaleDateString('uk-UA') %></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Проекти</h4>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                    <i class="bi bi-plus-circle"></i> Додати проект
+                </button>
+            </div>
+            <div class="card-body">
+                <% if (employee.projects && employee.projects.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Назва проекту</th>
+                                    <th>Роль</th>
+                                    <th>Початок</th>
+                                    <th>Завершення</th>
+                                    <th>Статус</th>
+                                    <th>Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% employee.projects.forEach(project => { %>
+                                    <tr>
+                                        <td><%= project.name %></td>
+                                        <td><%= project.role %></td>
+                                        <td><%= project.startDate ? project.startDate.toLocaleDateString('uk-UA') : '-' %></td>
+                                        <td><%= project.endDate ? project.endDate.toLocaleDateString('uk-UA') : '-' %></td>
+                                        <td>
+                                            <span class="badge <%= 
+                                                project.status === 'Active' ? 'bg-success' : 
+                                                project.status === 'Completed' ? 'bg-primary' :
+                                                project.status === 'On Hold' ? 'bg-warning' :
+                                                'bg-secondary'
+                                            %>">
+                                                <%= project.status === 'Active' ? 'Активний' :
+                                                    project.status === 'Completed' ? 'Завершений' :
+                                                    project.status === 'On Hold' ? 'Призупинений' :
+                                                    'Скасований'
+                                                %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <form action="/employees/<%= employee._id %>/projects/<%= project._id %>?_method=DELETE" 
+                                                  method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm" 
+                                                        onclick="return confirm('Ви впевнені, що хочете видалити цей проект?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <p class="text-muted text-center mb-0">Немає доданих проектів</p>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <a href="/employees" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Назад до списку
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal fade" id="addProjectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="/employees/<%= employee._id %>/projects" method="POST" class="needs-validation" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title">Додати новий проект</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="projectName" class="form-label">Назва проекту</label>
+                        <input type="text" class="form-control" id="projectName" name="name" required>
+                        <div class="invalid-feedback">Введіть назву проекту</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectRole" class="form-label">Роль в проекті</label>
+                        <input type="text" class="form-control" id="projectRole" name="role">
+                    </div>
+                    <div class="mb-3">
+                        <label for="startDate" class="form-label">Дата початку</label>
+                        <input type="date" class="form-control" id="startDate" name="startDate" required>
+                        <div class="invalid-feedback">Введіть дату початку</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="endDate" class="form-label">Дата завершення</label>
+                        <input type="date" class="form-control" id="endDate" name="endDate">
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Статус</label>
+                        <select class="form-select" id="status" name="status" required>
+                            <option value="Active">Активний</option>
+                            <option value="Completed">Завершений</option>
+                            <option value="On Hold">Призупинений</option>
+                            <option value="Cancelled">Скасований</option>
+                        </select>
+                        <div class="invalid-feedback">Виберіть статус проекту</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

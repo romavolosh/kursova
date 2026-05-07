@@ -1,0 +1,146 @@
+<div class="row">
+    <div class="col-12">
+        <h2>Редагувати дані співробітника</h2>
+        <form action="/employees/<%= employee._id %>?_method=PUT" method="POST" class="needs-validation" novalidate>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Особиста інформація</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Прізвище</label>
+                            <input type="text" class="form-control" id="lastName" name="lastName" value="<%= employee.lastName %>" required>
+                            <div class="invalid-feedback">Введіть прізвище</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">Ім'я</label>
+                            <input type="text" class="form-control" id="firstName" name="firstName" value="<%= employee.firstName %>" required>
+                            <div class="invalid-feedback">Введіть ім'я</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" value="<%= employee.email %>" required>
+                            <div class="invalid-feedback">Введіть коректну email адресу</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phoneNumber" class="form-label">Телефон</label>
+                            <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" value="<%= employee.phoneNumber %>" required>
+                            <div class="invalid-feedback">Введіть номер телефону</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="dateOfBirth" class="form-label">Дата народження</label>
+                            <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" 
+                                   value="<%= employee.dateOfBirth.toISOString().split('T')[0] %>" required>
+                            <div class="invalid-feedback">Введіть дату народження</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="dateOfHire" class="form-label">Дата прийому на роботу</label>
+                            <input type="date" class="form-control" id="dateOfHire" name="dateOfHire" 
+                                   value="<%= employee.dateOfHire.toISOString().split('T')[0] %>" required>
+                            <div class="invalid-feedback">Введіть дату прийому на роботу</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Робоча інформація</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="position" class="form-label">Посада</label>
+                            <input type="text" class="form-control" id="position" name="position" value="<%= employee.position %>" required>
+                            <div class="invalid-feedback">Введіть посаду</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Підрозділ</label>
+                            <select class="form-select" id="department" name="department" required>
+                                <option value="">Виберіть підрозділ...</option>
+                                <% departments.forEach(department => { %>
+                                    <option value="<%= department._id %>" 
+                                            <%= employee.department?.toString() === department._id.toString() ? 'selected' : '' %>>
+                                        <%= department.name %>
+                                    </option>
+                                <% }); %>
+                            </select>
+                            <div class="invalid-feedback">Виберіть підрозділ</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="salaryAccount" class="form-label">Номер рахунку ЗП</label>
+                            <input type="text" class="form-control" id="salaryAccount" name="salaryAccount" value="<%= employee.salaryAccount %>" required>
+                            <div class="invalid-feedback">Введіть номер рахунку</div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="salary" class="form-label">Зарплата</label>
+                            <div class="input-group">
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="salary" 
+                                       name="salary" 
+                                       value="<%= employee.salary %>" 
+                                       required 
+                                       min="0"
+                                       max="999999999"
+                                       step="any">
+                                <span class="input-group-text">₴</span>
+                                <div class="invalid-feedback">Введіть розмір зарплати</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="workExperience" class="form-label">Трудовий стаж (років)</label>
+                            <input type="number" class="form-control" id="workExperience" name="workExperience" value="<%= employee.workExperience %>" required min="0">
+                            <div class="invalid-feedback">Введіть стаж роботи</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="workHours" class="form-label">Робочі години на тиждень</label>
+                            <input type="number" class="form-control" id="workHours" name="workHours" value="<%= employee.workHours %>" required min="0" max="168">
+                            <div class="invalid-feedback">Введіть кількість робочих годин на тиждень</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Адреса</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="street" class="form-label">Вулиця</label>
+                            <input type="text" class="form-control" id="street" name="address[street]" value="<%= employee.address?.street || '' %>">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">Місто</label>
+                            <input type="text" class="form-control" id="city" name="address[city]" value="<%= employee.address?.city || '' %>">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="state" class="form-label">Область</label>
+                            <input type="text" class="form-control" id="state" name="address[state]" value="<%= employee.address?.state || '' %>">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="zipCode" class="form-label">Поштовий індекс</label>
+                            <input type="text" class="form-control" id="zipCode" name="address[zipCode]" value="<%= employee.address?.zipCode || '' %>">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Зберегти зміни</button>
+                <a href="/employees/<%= employee._id %>" class="btn btn-secondary">Скасувати</a>
+            </div>
+        </form>
+    </div>
+</div>

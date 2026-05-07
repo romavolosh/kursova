@@ -1,0 +1,173 @@
+<div class="container mt-4">
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="/employees/search/global" method="GET" class="mb-0">
+                <div class="input-group">
+                    <input type="search" 
+                           name="keyword" 
+                           class="form-control form-control-lg" 
+                           placeholder="Введіть текст для пошуку..." 
+                           value="<%= keyword || '' %>"
+                           minlength="2"
+                           required>
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-search"></i> Пошук
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <% if (keyword) { %>
+        <% if (results.employees.length > 0 || results.projects.length > 0 || results.departments.length > 0) { %>
+            <div class="row">
+                <% if (results.employees.length > 0) { %>
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Співробітники</h5>
+                                <span class="badge bg-primary"><%= results.employees.length %></span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>ПІБ</th>
+                                            <th>Посада</th>
+                                            <th>Підрозділ</th>
+                                            <th>Контакти</th>
+                                            <th>Дії</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% results.employees.forEach(employee => { %>
+                                            <tr>
+                                                <td><%= employee.lastName %> <%= employee.firstName %></td>
+                                                <td><%= employee.position %></td>
+                                                <td><%= employee.department.name %></td>
+                                                <td>
+                                                    <small>
+                                                        <div><i class="bi bi-envelope"></i> <%= employee.email %></div>
+                                                        <div><i class="bi bi-telephone"></i> <%= employee.phoneNumber %></div>
+                                                    </small>
+                                                </td>
+                                                <td>
+                                                    <a href="/employees/<%= employee._id %>" class="btn btn-primary btn-sm">
+                                                        <i class="bi bi-eye"></i> Деталі
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+
+                <% if (results.projects.length > 0) { %>
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Проекти</h5>
+                                <span class="badge bg-primary"><%= results.projects.length %></span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Назва проекту</th>
+                                            <th>Співробітник</th>
+                                            <th>Підрозділ</th>
+                                            <th>Статус</th>
+                                            <th>Дати</th>
+                                            <th>Дії</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% results.projects.forEach(project => { %>
+                                            <tr>
+                                                <td>
+                                                    <%= project.projectName %>
+                                                    <% if (project.projectDescription) { %>
+                                                        <br><small class="text-muted"><%= project.projectDescription %></small>
+                                                    <% } %>
+                                                </td>
+                                                <td><%= project.employeeName %></td>
+                                                <td><%= project.department %></td>
+                                                <td>
+                                                    <span class="badge <%= 
+                                                        project.projectStatus === 'active' ? 'bg-success' : 
+                                                        project.projectStatus === 'completed' ? 'bg-primary' :
+                                                        project.projectStatus === 'on-hold' ? 'bg-warning' :
+                                                        'bg-secondary'
+                                                    %>">
+                                                        <%= project.projectStatus === 'active' ? 'Активний' :
+                                                            project.projectStatus === 'completed' ? 'Завершений' :
+                                                            project.projectStatus === 'on-hold' ? 'Призупинений' :
+                                                            'Скасований'
+                                                        %>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <%= new Date(project.projectStartDate).toLocaleDateString('uk-UA') %>
+                                                    <% if (project.projectEndDate) { %>
+                                                        - <%= new Date(project.projectEndDate).toLocaleDateString('uk-UA') %>
+                                                    <% } %>
+                                                </td>
+                                                <td>
+                                                    <a href="/employees/<%= project.employeeId %>" class="btn btn-primary btn-sm">
+                                                        <i class="bi bi-eye"></i> Деталі
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+
+                <% if (results.departments.length > 0) { %>
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Підрозділи</h5>
+                                <span class="badge bg-primary"><%= results.departments.length %></span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Назва</th>
+                                            <th>Опис</th>
+                                            <th>Дії</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% results.departments.forEach(department => { %>
+                                            <tr>
+                                                <td><%= department.name %></td>
+                                                <td><%= department.description || 'Без опису' %></td>
+                                                <td>
+                                                    <a href="/departments/<%= department._id %>" class="btn btn-primary btn-sm">
+                                                        <i class="bi bi-eye"></i> Деталі
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        <% } else { %>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i>За запитом "<strong><%= keyword %></strong>" нічого не знайдено
+            </div>
+        <% } %>
+    <% } %>
+</div>

@@ -1,0 +1,29 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">Створення нового підрозділу</h3>
+                </div>
+                <div class="card-body">
+                    <form action="/departments" method="POST">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Назва підрозділу*</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Опис</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/departments" class="btn btn-secondary me-md-2">Скасувати</a>
+                            <button type="submit" class="btn btn-primary">Створити підрозділ</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+<div class="row mb-3">
+    <div class="col-12">
+        <h2>Список співробітників</h2>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline-primary <%= currentSort === 'firstName' ? 'active' : '' %>" data-sort="firstName">
+                    <i class="bi bi-sort-alpha-down"></i> За ім'ям
+                </button>
+                <button type="button" class="btn btn-outline-primary <%= currentSort === 'lastName' ? 'active' : '' %>" data-sort="lastName">
+                    <i class="bi bi-sort-alpha-down"></i> За прізвищем
+                </button>
+                <button type="button" class="btn btn-outline-primary <%= currentSort === 'salary' ? 'active' : '' %>" data-sort="salary">
+                    <i class="bi bi-sort-numeric-down"></i> За зарплатою
+                </button>
+                <button type="button" class="btn btn-outline-primary <%= currentSort === 'workExperience' ? 'active' : '' %>" data-sort="workExperience">
+                    <i class="bi bi-sort-numeric-down"></i> За стажем
+                </button>
+            </div>
+            <a href="/employees/new" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Додати співробітника
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Прізвище</th>
+                        <th>Ім'я</th>
+                        <th>Посада</th>
+                        <th>Підрозділ</th>
+                        <th>Стаж</th>
+                        <th>Зарплата</th>
+                        <th class="text-center">Дії</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (employees.length > 0) { %>
+                        <% employees.forEach(employee => { %>
+                            <tr>
+                                <td><%= employee.lastName %></td>
+                                <td><%= employee.firstName %></td>
+                                <td><%= employee.position %></td>
+                                <td><%= employee.department.name %></td>
+                                <td><%= employee.workExperience %> років</td>
+                                <td><%= employee.salary.toLocaleString('uk-UA') %> ₴</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="/employees/<%= employee._id %>" class="btn btn-info btn-sm">
+                                            <i class="bi bi-eye"></i> Деталі
+                                        </a>
+                                        <a href="/employees/<%= employee._id %>/edit" class="btn btn-warning btn-sm">
+                                            <i class="bi bi-pencil"></i> Редагувати
+                                        </a>
+                                        <form action="/employees/<%= employee._id %>?_method=DELETE" method="POST" class="d-inline">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-trash"></i> Видалити
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="7" class="text-center">Немає записів про співробітників</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
